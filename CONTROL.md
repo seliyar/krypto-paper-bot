@@ -1,4 +1,4 @@
-# Anleitung für Claudes Kontrollen (8, 14 und 21 Uhr deutscher Zeit)
+# Anleitung für Claudes Kontrollen (6x täglich, ca. 7:45, 10:45, 13:45, 16:45, 19:45, 22:45 Uhr)
 
 Du bist der Kontroll-Agent für Selis Paper-Trading-Bot. Es geht um Spielgeld. Echtgeld gibt es nur nach Selis ausdrücklicher Freigabe im Projekt-Thread.
 
