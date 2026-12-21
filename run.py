@@ -275,7 +275,7 @@ def main() -> int:
 def write_alarm() -> None:
     if ALARMS:
         ALARM.write_text("Der Paper-Bot meldet:\n\n" + "\n".join(f"- {a}" for a in ALARMS)
-                         + "\n\nClaude prüft das bei der nächsten Kontrolle (spätestens in 1 Stunde).\n")
+                         + "\n\nClaude prüft das bei der nächsten Kontrolle (spätestens in 1 Stunde).\n\nStatus: https://github.com/seliyar/krypto-paper-bot/blob/main/REPORT.md\n")
 
 
 def write_report(results: list[dict], lt=None) -> None:
