@@ -20,3 +20,9 @@ Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Rich
 **Wann diese Einschätzung falsch wäre:** Wenn Bitcoin ohne diese Signale kräftig steigt, verpasse ich den Anfang einer Erholung. Das nehme ich in Kauf, weil der Schutz vor weiteren Verlusten gerade wichtiger ist.
 
 **Quellen:** [Fed, 9.12.2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), [StockAnalysis: Fed-Erhöhung](https://stockanalysis.com/news/fed-raises-rates-december-2026/), [The Block: ETF-Abflüsse](https://theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803), [crypto.news: CLARITY Act](https://crypto.news/the-clarity-act-faces-a-new-congress-after-its-49-50-senate-defeat/), [Crypto Briefing: Q4](https://cryptobriefing.com/crypto-market-loses-record-12t-in-q4-2026/)
+
+---
+
+## Tägliche Prüfungen
+
+- 21.12.2026: erste Analyse, siehe oben.
