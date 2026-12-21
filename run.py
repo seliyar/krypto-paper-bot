@@ -26,10 +26,29 @@ ALARM = ROOT / "ALARM.md"   # existiert nur, wenn dieser Lauf etwas Ungewöhnlic
 
 PRICE_JUMP_ALARM = 0.05     # Alarm bei mehr als 5 % Kursbewegung innerhalb ca. 1 Stunde
 ALARMS: list[str] = []
+PREFIX = ""
+
+# Zwei Kurzfrist-Bots mit eigenem Spielgeld, gleicher Logik und gleichen harten Grenzen.
+PROFILES = {
+    "tages": {"label": "Tages-Bot", "candle": 1440, "fast": 20, "slow": 50, "stop": 2.5,
+              "state": "state/state.json", "trades": "logs/trades.csv", "equity": "logs/equity.csv"},
+    # Experiment (Seli, 21.12.2026): 4-Stunden-Kerzen. Backtest Aug–Dez 2026 negativ (-8 %), läuft trotzdem zum Vergleich.
+    "schnell": {"label": "Schneller Bot (4h, Experiment)", "candle": 240, "fast": 20, "slow": 100, "stop": 3.0,
+                "state": "state/state_fast.json", "trades": "logs/trades_fast.csv", "equity": "logs/equity_fast.csv"},
+}
+
+
+def use_profile(name: str) -> dict:
+    global STATE, TRADES, EQUITY, PREFIX
+    pr = PROFILES[name]
+    STATE, TRADES, EQUITY = ROOT / pr["state"], ROOT / pr["trades"], ROOT / pr["equity"]
+    PREFIX = "" if name == "tages" else f"[{pr['label']}] "
+    C.CANDLE_MINUTES, C.FAST_SMA, C.SLOW_SMA, C.STOP_ATR_MULT = pr["candle"], pr["fast"], pr["slow"], pr["stop"]
+    return pr
 
 
 def alarm(text: str) -> None:
-    ALARMS.append(text)
+    ALARMS.append(PREFIX + text)
 REPORT = ROOT / "REPORT.md"
 
 
@@ -100,7 +119,8 @@ def buy(state: dict, sym: str, price: float, eur: float, stop: float) -> None:
     alarm(f"Kauf {sym} für {eur:.2f} € zu {fill:,.2f} €, Stop {stop:,.2f} €")
 
 
-def main() -> int:
+def run_profile(name: str) -> dict:
+    pr = use_profile(name)
     for d in (STATE.parent, TRADES.parent):
         d.mkdir(parents=True, exist_ok=True)
     state = load_json(STATE, default_state())
@@ -194,8 +214,8 @@ def main() -> int:
         if eur > 0:
             buy(state, sym, prices[sym], eur, prices[sym] - C.STOP_ATR_MULT * last["atr"])
 
-    # Kurssprung gegenüber ca. 1 Stunde vorher
-    if EQUITY.exists():
+    # Kurssprung gegenüber ca. 1 Stunde vorher (nur einmal, beim Tages-Bot)
+    if name == "tages" and EQUITY.exists():
         rows = EQUITY.read_text().strip().splitlines()
         if len(rows) >= 5:
             hdr, old = rows[0].split(","), rows[-4].split(",")
@@ -225,15 +245,31 @@ def main() -> int:
     if "start_prices" not in state:
         state["start_prices"] = prices
         save_json(STATE, state)
+    return {"label": pr["label"], "state": state, "prices": prices, "signals": signals, "blocked": blocked, "eq": eq}
+
+
+def main() -> int:
+    results, failed = [], False
+    for name in PROFILES:
+        try:
+            results.append(run_profile(name))
+        except Exception as e:
+            failed = True
+            journal("error", error=f"{PROFILES[name]['label']}: {e}", trace=traceback.format_exc()[-1500:])
+            alarm(f"Fehler im Lauf: {e}")
+            print(traceback.format_exc(), file=sys.stderr)
+    global PREFIX
+    PREFIX = ""
     try:
         lt = longterm.process(journal, alarm)
     except Exception as e:
-        lt = None
+        lt, failed = None, True
         journal("error", error=f"Langfrist-Depot: {e}", trace=traceback.format_exc()[-1500:])
         alarm(f"Fehler im Langfrist-Depot: {e}")
-    write_report(state, prices, signals, blocked, eq, lt)
+    if results:
+        write_report(results, lt)
     write_alarm()
-    return 0
+    return 1 if failed else 0
 
 
 def write_alarm() -> None:
@@ -242,40 +278,35 @@ def write_alarm() -> None:
                          + "\n\nClaude prüft das bei der nächsten Kontrolle (spätestens in 1 Stunde).\n")
 
 
-def write_report(state, prices, signals, blocked, eq, lt=None) -> None:
-    lines = ["# Status (Paper-Trading, Spielgeld)", ""]
-    sp = state.get("start_prices", prices)
-    hold = sum(prices[s] / sp[s] for s in prices) / len(prices) - 1
-    lines += [
-        "## Vergleich seit Start",
-        "",
-        "| Ansatz | Wert | Ergebnis |",
-        "|---|---|---|",
-        f"| Kurzfrist-Bot (Regeln + Ampel) | {eq:.2f} € | {eq / C.START_CAPITAL_EUR - 1:+.2%} |",
-    ]
+def write_report(results: list[dict], lt=None) -> None:
+    first = results[0]
+    sp = first["state"].get("start_prices", first["prices"])
+    hold = sum(first["prices"][s] / sp[s] for s in first["prices"]) / len(first["prices"]) - 1
+    lines = ["# Status (Paper-Trading, Spielgeld)", "",
+             f"Letzter Lauf: {first['state']['last_run']} UTC", "",
+             "## Vergleich seit Start", "", "| Ansatz | Wert | Ergebnis |", "|---|---|---|"]
+    for r in results:
+        lines.append(f"| {r['label']} | {r['eq']:.2f} € | {r['eq'] / C.START_CAPITAL_EUR - 1:+.2%} |")
     if lt:
         ltq = lt["state"]["equity"]
         lines.append(f"| Langfrist-Depot (Claude) | {ltq:.2f} € | {ltq / longterm.START_CAPITAL_EUR - 1:+.2%} |")
-    lines += [
-        f"| Zum Vergleich: BTC/ETH 50/50 kaufen und halten | – | {hold:+.2%} |",
-        "",
-        "## Kurzfrist-Bot",
-        "",
-        f"Letzter Lauf: {state['last_run']} UTC",
-        f"Kontowert: **{eq:.2f} €** (Start {C.START_CAPITAL_EUR:.0f} €, {eq / C.START_CAPITAL_EUR - 1:+.2%})",
-        f"Bargeld: {state['cash']:.2f} €",
-        f"Sperren: {', '.join(blocked) if blocked else 'keine'}",
-        f"Nachrichten-Ampel: **{state['ampel'].upper()}** ({ {'gruen': 'normale Käufe', 'gelb': 'halbe Positionsgröße', 'rot': 'keine neuen Käufe'}[state['ampel']] })",
-        f"Begründung: {state['ampel_reason']}",
-        "",
-        "| Münze | Kurs € | Signal | Position | Stop € |",
-        "|---|---|---|---|---|",
-    ]
-    for sym, p in prices.items():
-        pos = state["positions"].get(sym)
-        sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten"}[signals[sym]]
-        lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{pos['units']:.6f}' if pos else '-'} | "
-                     f"{f'{pos['stop']:,.2f}' if pos else '-'} |")
+    lines += [f"| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | {hold:+.2%} |", ""]
+    st = first["state"]
+    lines += [f"Nachrichten-Ampel: **{st['ampel'].upper()}** "
+              f"({ {'gruen': 'normale Käufe', 'gelb': 'halbe Positionsgröße', 'rot': 'keine neuen Käufe'}[st['ampel']] })",
+              f"Begründung: {st['ampel_reason']}"]
+    for r in results:
+        st, eq = r["state"], r["eq"]
+        lines += ["", f"## {r['label']}", "",
+                  f"Kontowert: **{eq:.2f} €** (Start {C.START_CAPITAL_EUR:.0f} €, {eq / C.START_CAPITAL_EUR - 1:+.2%}), "
+                  f"Bargeld {st['cash']:.2f} €",
+                  f"Sperren: {', '.join(r['blocked']) if r['blocked'] else 'keine'}", "",
+                  "| Münze | Kurs € | Signal | Position | Stop € |", "|---|---|---|---|---|"]
+        for sym, p in r["prices"].items():
+            pos = st["positions"].get(sym)
+            sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten"}[r["signals"][sym]]
+            lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{pos['units']:.6f}' if pos else '-'} | "
+                         f"{f'{pos['stop']:,.2f}' if pos else '-'} |")
     if lt:
         lines += longterm.report_lines(lt)
     REPORT.write_text("\n".join(lines) + "\n")

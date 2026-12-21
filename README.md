@@ -1,6 +1,6 @@
 # Krypto-Paper-Bot
 
-Zwei Ansätze mit **nur Spielgeld**: 100 € Kurzfrist-Bot (Regeln) und 100 € Langfrist-Depot, das Claude täglich abends nach Makro-Analyse prüft und führt (`LANGFRIST.md`, `THESEN.md`).
+Drei Ansätze mit **nur Spielgeld**, je 100 €: Tages-Bot (Regeln, Tageskerzen), schneller Bot (4-Stunden-Kerzen, Experiment) und ein Langfrist-Depot, das Claude täglich abends nach Makro-Analyse prüft und führt (`LANGFRIST.md`, `THESEN.md`).
 
 Der Kurzfrist-Bot nutzt echte Live-Kurse von Kraken für Bitcoin und Ethereum, sendet aber keine echten Orders. Es gibt hier keine API-Schlüssel und keinen Code für echte Orders.
 

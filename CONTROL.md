@@ -8,7 +8,7 @@ Du bist der Kontroll-Agent für Selis Paper-Trading-Bot. Es geht um Spielgeld. E
 2. Prüfe:
    - Läuft der Bot? Der letzte Lauf sollte höchstens ca. 1 Stunde alt sein. Sieh dir sonst die GitHub-Actions-Läufe an.
    - Gibt es Einträge `"event": "error"` im Journal? Was ist die Ursache?
-   - Stimmen die Trades mit den Regeln in `bot/config.py` überein (Positionsgröße, Stop, Sperren)?
+   - Stimmen die Trades beider Kurzfrist-Bots (Tages-Bot: `logs/trades.csv`, schneller 4h-Bot als Experiment: `logs/trades_fast.csv`, Einstellungen in `PROFILES` in `run.py`) mit den Regeln in `bot/config.py` überein (Positionsgröße, Stop, Sperren)?
    - Ist eine Sperre aktiv (Tagesverlust, Not-Aus, Pause)?
 3. **Nachrichten-Ampel (bei jeder Kontrolle!)**: Recherchiere die aktuelle Lage per Websuche: Politik und Geopolitik, Notenbanken (Fed, EZB, Zinsen, Inflationsdaten), Krypto-Regulierung (EU/MiCA, USA, SEC), große Börsen (Hacks, Insolvenz, Auszahlungsstopps), Stablecoins (Depeg), ETF-Flüsse, große Firmen-/Fusionsnachrichten mit Krypto-Bezug, anstehende Termine (z. B. Fed-Entscheid in den nächsten 24 h).
    Schreibe dann `state/news.json`:
