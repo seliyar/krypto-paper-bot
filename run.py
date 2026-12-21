@@ -17,6 +17,8 @@ from bot import data, strategy
 ROOT = Path(__file__).parent
 STATE = ROOT / "state" / "state.json"
 CONTROL = ROOT / "state" / "control.json"
+NEWS = ROOT / "state" / "news.json"        # Nachrichten-Ampel, gesetzt von Claude bei jeder Kontrolle
+NEWS_MAX_AGE_H = 3                         # ältere Ampel gilt als Gelb (Vorsicht, wenn Kontrollen ausfallen)
 TRADES = ROOT / "logs" / "trades.csv"
 EQUITY = ROOT / "logs" / "equity.csv"
 JOURNAL = ROOT / "logs" / "journal.jsonl"
@@ -150,7 +152,26 @@ def main() -> int:
 
     # 3) Einstiege, nur wenn alle Sperren frei sind
     day_loss = 1 - equity() / state["day_start_equity"]
+    news = load_json(NEWS, {"ampel": "gelb", "reason": "noch keine Einschätzung", "updated": None})
+    ampel = news.get("ampel", "gelb")
+    try:
+        age_h = (now() - datetime.fromisoformat(news["updated"])).total_seconds() / 3600
+    except Exception:
+        age_h = None
+    if ampel != "rot" and (age_h is None or age_h > NEWS_MAX_AGE_H):
+        ampel = "gelb"
+        news["reason"] = f"Ampel veraltet ({'unbekannt' if age_h is None else f'{age_h:.1f} h'} alt), daher vorsichtshalber Gelb. " + news.get("reason", "")
+    size_factor = {"gruen": 1.0, "gelb": 0.5, "rot": 0.0}.get(ampel, 0.5)
+    if state.get("ampel") != ampel:
+        journal("ampel", ampel=ampel, reason=news.get("reason", ""))
+        if ampel == "rot":
+            alarm(f"Nachrichten-Ampel ROT: {news.get('reason', '')}")
+    state["ampel"] = ampel
+    state["ampel_reason"] = news.get("reason", "")
+
     blocked = []
+    if ampel == "rot":
+        blocked.append("Nachrichten-Ampel Rot")
     if state["killed"]:
         blocked.append("Not-Aus aktiv")
     if not control.get("trading_enabled", True):
@@ -167,7 +188,9 @@ def main() -> int:
             continue
         if state["last_exit_candle"].get(sym) == str(df.index[-1]):
             continue  # nach Ausstieg nicht in derselben Tageskerze wieder rein
-        eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"])
+        eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"]) * size_factor
+        if eur < C.MIN_ORDER_EUR:
+            eur = 0
         if eur > 0:
             buy(state, sym, prices[sym], eur, prices[sym] - C.STOP_ATR_MULT * last["atr"])
 
@@ -218,6 +241,8 @@ def write_report(state, prices, signals, blocked, eq) -> None:
         f"Kontowert: **{eq:.2f} €** (Start {C.START_CAPITAL_EUR:.0f} €, {eq / C.START_CAPITAL_EUR - 1:+.2%})",
         f"Bargeld: {state['cash']:.2f} €",
         f"Sperren: {', '.join(blocked) if blocked else 'keine'}",
+        f"Nachrichten-Ampel: **{state['ampel'].upper()}** ({ {'gruen': 'normale Käufe', 'gelb': 'halbe Positionsgröße', 'rot': 'keine neuen Käufe'}[state['ampel']] })",
+        f"Begründung: {state['ampel_reason']}",
         "",
         "| Münze | Kurs € | Signal | Position | Stop € |",
         "|---|---|---|---|---|",
