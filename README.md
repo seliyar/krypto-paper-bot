@@ -1,6 +1,8 @@
 # Krypto-Paper-Bot
 
-Ein Trading-Bot, der **nur mit Spielgeld** (200 €) handelt. Er nutzt echte Live-Kurse von Kraken für Bitcoin und Ethereum, sendet aber keine echten Orders. Es gibt hier keine API-Schlüssel und keinen Code für echte Orders.
+Zwei Ansätze mit **nur Spielgeld**: 100 € Kurzfrist-Bot (Regeln) und 100 € Langfrist-Depot, das Claude wöchentlich nach Makro-Analyse führt (`LANGFRIST.md`, `THESEN.md`).
+
+Der Kurzfrist-Bot nutzt echte Live-Kurse von Kraken für Bitcoin und Ethereum, sendet aber keine echten Orders. Es gibt hier keine API-Schlüssel und keinen Code für echte Orders.
 
 - **Läuft:** alle 15 Minuten über GitHub Actions (`.github/workflows/bot.yml`)
 - **Aktueller Stand:** [`REPORT.md`](REPORT.md)

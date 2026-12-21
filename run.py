@@ -12,7 +12,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from bot import config as C
-from bot import data, strategy
+from bot import data, longterm, strategy
 
 ROOT = Path(__file__).parent
 STATE = ROOT / "state" / "state.json"
@@ -222,7 +222,16 @@ def main() -> int:
 
     state["last_run"] = now().isoformat(timespec="seconds")
     save_json(STATE, state)
-    write_report(state, prices, signals, blocked, eq)
+    if "start_prices" not in state:
+        state["start_prices"] = prices
+        save_json(STATE, state)
+    try:
+        lt = longterm.process(journal, alarm)
+    except Exception as e:
+        lt = None
+        journal("error", error=f"Langfrist-Depot: {e}", trace=traceback.format_exc()[-1500:])
+        alarm(f"Fehler im Langfrist-Depot: {e}")
+    write_report(state, prices, signals, blocked, eq, lt)
     write_alarm()
     return 0
 
@@ -233,9 +242,24 @@ def write_alarm() -> None:
                          + "\n\nClaude prüft das bei der nächsten Kontrolle (spätestens in 1 Stunde).\n")
 
 
-def write_report(state, prices, signals, blocked, eq) -> None:
-    lines = [
-        "# Bot-Status (Paper-Trading, Spielgeld)",
+def write_report(state, prices, signals, blocked, eq, lt=None) -> None:
+    lines = ["# Status (Paper-Trading, Spielgeld)", ""]
+    sp = state.get("start_prices", prices)
+    hold = sum(prices[s] / sp[s] for s in prices) / len(prices) - 1
+    lines += [
+        "## Vergleich seit Start",
+        "",
+        "| Ansatz | Wert | Ergebnis |",
+        "|---|---|---|",
+        f"| Kurzfrist-Bot (Regeln + Ampel) | {eq:.2f} € | {eq / C.START_CAPITAL_EUR - 1:+.2%} |",
+    ]
+    if lt:
+        ltq = lt["state"]["equity"]
+        lines.append(f"| Langfrist-Depot (Claude) | {ltq:.2f} € | {ltq / longterm.START_CAPITAL_EUR - 1:+.2%} |")
+    lines += [
+        f"| Zum Vergleich: BTC/ETH 50/50 kaufen und halten | – | {hold:+.2%} |",
+        "",
+        "## Kurzfrist-Bot",
         "",
         f"Letzter Lauf: {state['last_run']} UTC",
         f"Kontowert: **{eq:.2f} €** (Start {C.START_CAPITAL_EUR:.0f} €, {eq / C.START_CAPITAL_EUR - 1:+.2%})",
@@ -252,6 +276,8 @@ def write_report(state, prices, signals, blocked, eq) -> None:
         sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten"}[signals[sym]]
         lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{pos['units']:.6f}' if pos else '-'} | "
                      f"{f'{pos['stop']:,.2f}' if pos else '-'} |")
+    if lt:
+        lines += longterm.report_lines(lt)
     REPORT.write_text("\n".join(lines) + "\n")
 
 

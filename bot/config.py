@@ -10,7 +10,7 @@ PAIRS = {
     "ETHEUR": "ETH",
 }
 
-START_CAPITAL_EUR = 200.0
+START_CAPITAL_EUR = 100.0   # 100 € Kurzfrist-Bot, 100 € Langfrist-Depot (bot/longterm.py)
 
 # Kraken Spot, Taker-Gebühr in der niedrigsten Stufe (Stand Dez 2026: 0,40 %)
 FEE_RATE = 0.004
