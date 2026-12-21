@@ -2,7 +2,7 @@ name: paper-trading-bot
 
 on:
   schedule:
-    - cron: "*/15 * * * *"   # alle 15 Minuten (GitHub startet manchmal ein paar Minuten später)
+    - cron: "7,22,37,52 * * * *"   # Ziel alle 15 Minuten, abseits der vollen Stunde (GitHub verzögert geplante Läufe oft)
   workflow_dispatch: {}
 
 permissions:
