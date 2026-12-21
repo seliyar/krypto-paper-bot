@@ -20,6 +20,14 @@ CONTROL = ROOT / "state" / "control.json"
 TRADES = ROOT / "logs" / "trades.csv"
 EQUITY = ROOT / "logs" / "equity.csv"
 JOURNAL = ROOT / "logs" / "journal.jsonl"
+ALARM = ROOT / "ALARM.md"   # existiert nur, wenn dieser Lauf etwas Ungewöhnliches gesehen hat
+
+PRICE_JUMP_ALARM = 0.05     # Alarm bei mehr als 5 % Kursbewegung innerhalb ca. 1 Stunde
+ALARMS: list[str] = []
+
+
+def alarm(text: str) -> None:
+    ALARMS.append(text)
 REPORT = ROOT / "REPORT.md"
 
 
@@ -74,6 +82,7 @@ def sell(state: dict, sym: str, price: float, reason: str) -> None:
                "units": pos["units"], "eur": round(gross, 2), "fee": round(fee, 4), "reason": reason,
                "pnl_eur": round(pnl, 2)})
     journal("sell", symbol=sym, price=fill, reason=reason, pnl_eur=round(pnl, 2))
+    alarm(f"Verkauf {sym} ({reason}) zu {fill:,.2f} €, Ergebnis {pnl:+.2f} €")
 
 
 def buy(state: dict, sym: str, price: float, eur: float, stop: float) -> None:
@@ -86,6 +95,7 @@ def buy(state: dict, sym: str, price: float, eur: float, stop: float) -> None:
     log_trade({"ts": now().isoformat(timespec="seconds"), "symbol": sym, "side": "BUY", "price": round(fill, 2),
                "units": units, "eur": round(eur, 2), "fee": round(fee, 4), "reason": "Trend-Signal", "pnl_eur": ""})
     journal("buy", symbol=sym, price=fill, eur=round(eur, 2), stop=round(stop, 2))
+    alarm(f"Kauf {sym} für {eur:.2f} € zu {fill:,.2f} €, Stop {stop:,.2f} €")
 
 
 def main() -> int:
@@ -122,6 +132,7 @@ def main() -> int:
             sell(state, sym, prices[sym], "NOT-AUS (-15 %)")
         state["killed"] = True
         journal("kill_switch", equity=round(equity(), 2))
+        alarm("NOT-AUS ausgelöst: 15 % Gesamtverlust erreicht, alles verkauft")
 
     # 2) Stops und Ausstiege
     for sym in list(state["positions"]):
@@ -160,6 +171,23 @@ def main() -> int:
         if eur > 0:
             buy(state, sym, prices[sym], eur, prices[sym] - C.STOP_ATR_MULT * last["atr"])
 
+    # Kurssprung gegenüber ca. 1 Stunde vorher
+    if EQUITY.exists():
+        rows = EQUITY.read_text().strip().splitlines()
+        if len(rows) >= 5:
+            hdr, old = rows[0].split(","), rows[-4].split(",")
+            for sym, p in prices.items():
+                col = f"{sym}_price"
+                if col in hdr:
+                    before = float(old[hdr.index(col)])
+                    move = p / before - 1
+                    if abs(move) >= PRICE_JUMP_ALARM:
+                        alarm(f"Kurssprung {sym}: {move:+.1%} in ca. 1 Stunde ({before:,.2f} → {p:,.2f} €)")
+    prev_blocked = state.get("blocked", [])
+    if blocked and blocked != prev_blocked:
+        alarm(f"Sperre aktiv: {', '.join(blocked)}")
+    state["blocked"] = blocked
+
     eq = equity()
     new = not EQUITY.exists()
     with EQUITY.open("a", newline="") as f:
@@ -172,7 +200,14 @@ def main() -> int:
     state["last_run"] = now().isoformat(timespec="seconds")
     save_json(STATE, state)
     write_report(state, prices, signals, blocked, eq)
+    write_alarm()
     return 0
+
+
+def write_alarm() -> None:
+    if ALARMS:
+        ALARM.write_text("Der Paper-Bot meldet:\n\n" + "\n".join(f"- {a}" for a in ALARMS)
+                         + "\n\nClaude prüft das bei der nächsten Kontrolle (spätestens in 1 Stunde).\n")
 
 
 def write_report(state, prices, signals, blocked, eq) -> None:
@@ -200,5 +235,7 @@ if __name__ == "__main__":
         sys.exit(main())
     except Exception as e:
         journal("error", error=str(e), trace=traceback.format_exc()[-1500:])
+        alarm(f"Fehler im Bot-Lauf: {e}")
+        write_alarm()
         print(traceback.format_exc(), file=sys.stderr)
         sys.exit(1)

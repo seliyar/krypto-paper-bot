@@ -7,7 +7,7 @@ Ein Trading-Bot, der **nur mit Spielgeld** (200 €) handelt. Er nutzt echte Liv
 - **Strategie:** Trendfolge auf Tageskerzen (Kurs über 50-Tage-Schnitt und 20-Tage-Schnitt über 50-Tage-Schnitt), Stop-Loss 2,5 × ATR, nachgezogen
 - **Harte Grenzen** (`bot/config.py`): max. 2 % Risiko pro Trade, max. 50 % des Kontos pro Münze, Kaufpause ab −5 % am Tag, Not-Aus ab −15 % Gesamtverlust, kein Hebel
 - **Pause/Not-Aus von Hand:** in `state/control.json` `trading_enabled` auf `false` setzen; nach einem Not-Aus mit `reset_kill_switch: true` wieder freigeben
-- **Kontrollen:** Claude prüft 6× täglich nach `CONTROL.md`
+- **Kontrollen:** Claude prüft stündlich nach `CONTROL.md`; bei Ungewöhnlichem öffnet der Bot sofort ein GitHub-Issue „Bot-Alarm“
 - **Backtest:** `python backtest.py` (letzte 720 Tage von Kraken)
 
 Keine Gewinngarantie. Vergangene Ergebnisse sagen nichts über die Zukunft.
