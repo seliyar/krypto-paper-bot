@@ -4,7 +4,7 @@
     "ETH": {
       "units": 0.01112252096386655,
       "entry": 1384.1327499999998,
-      "stop": 1292.932142857143,
+      "stop": 1293.307142857143,
       "cost_eur": 15.456625710763852,
       "opened": "2026-12-21T17:24:39+00:00"
     }
@@ -15,9 +15,9 @@
   "last_exit_candle": {},
   "created": "2026-12-21T17:24:39+00:00",
   "ampel": "gelb",
-  "ampel_reason": "Unverändert: Abwärtstrend und ETF-Abflüsse nach der Fed-Zinserhöhung vom 9.12., dünner Feiertagshandel. Keine akute Einzelgefahr gefunden.",
+  "ampel_reason": "Unverändert: Abwärtstrend, gemischte ETF-Flüsse, mögliche Fed-Erhöhung im Januar, dünner Feiertagshandel. Keine akute Einzelgefahr gefunden.",
   "blocked": [],
-  "last_run": "2026-12-21T19:41:16+00:00",
+  "last_run": "2026-12-21T20:21:27+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
