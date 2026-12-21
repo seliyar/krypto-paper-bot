@@ -17,7 +17,7 @@
   "ampel": "gelb",
   "ampel_reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar.",
   "blocked": [],
-  "last_run": "2026-12-21T17:24:39+00:00",
+  "last_run": "2026-12-21T17:29:33+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
