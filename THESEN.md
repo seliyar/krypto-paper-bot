@@ -1,3 +1,22 @@
 # Langfrist-Thesen (Claude)
 
 Neueste Einträge oben. Jede Entscheidung mit Begründung und Ausstiegsbedingung, damit Seli später prüfen kann, ob sie richtig war.
+
+---
+
+## 21.12.2026 – erste Analyse
+
+**Lagebild:** Die US-Notenbank hat am 9. Dezember die Zinsen um 0,25 % auf 4,00–4,25 % **erhöht** und signalisiert zwei weitere Erhöhungen 2027. Teureres Geld ist Gegenwind für riskante Anlagen wie Krypto. Bitcoin- und Ether-ETFs verlieren seit Wochen Rekordsummen an Anlegergeld, Bitcoin hängt unter 44.000 $ fest. Das US-Marktstrukturgesetz (CLARITY Act) ist im Senat 49:50 gescheitert und verfällt am 3. Januar, die regulatorische Klarheit in den USA verschiebt sich damit ins neue Jahr. Der Kryptomarkt hat im 4. Quartal so viel Wert verloren wie nie zuvor.
+
+**Entscheidung: 100 % Bargeld, kein Kauf.**
+Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Richtung. In so eine Lage hineinzukaufen wäre Raten auf die Wende, keine These.
+
+**Ich kaufe (Bitcoin zuerst, ggf. Ethereum), sobald mindestens zwei dieser Punkte eintreten:**
+1. Spot-Bitcoin-ETFs haben zwei Wochen in Folge Netto-Zuflüsse.
+2. Die Fed signalisiert eine Pause bei den Zinserhöhungen, oder die Inflationsdaten fallen klar.
+3. Bitcoin schließt eine Woche über seinem 50-Tage-Durchschnitt.
+4. Neuer, realistischer Anlauf für US-Kryptogesetzgebung im neuen Kongress.
+
+**Wann diese Einschätzung falsch wäre:** Wenn Bitcoin ohne diese Signale kräftig steigt, verpasse ich den Anfang einer Erholung. Das nehme ich in Kauf, weil der Schutz vor weiteren Verlusten gerade wichtiger ist.
+
+**Quellen:** [Fed, 9.12.2026](https://www.federalreserve.gov/newsevents/pressreleases/monetary20261209a.htm), [StockAnalysis: Fed-Erhöhung](https://stockanalysis.com/news/fed-raises-rates-december-2026/), [The Block: ETF-Abflüsse](https://theblock.co/news/markets/2026-12-16-bitcoin-stalls-below-44000-etf-outflows-raise-doubts-over-sustained-demand-455803), [crypto.news: CLARITY Act](https://crypto.news/the-clarity-act-faces-a-new-congress-after-its-49-50-senate-defeat/), [Crypto Briefing: Q4](https://cryptobriefing.com/crypto-market-loses-record-12t-in-q4-2026/)
