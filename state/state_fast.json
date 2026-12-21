@@ -17,7 +17,7 @@
   "ampel": "gelb",
   "ampel_reason": "Unverändert: Abwärtstrend, gemischte ETF-Flüsse, mögliche Fed-Erhöhung im Januar, dünner Feiertagshandel. Keine akute Einzelgefahr gefunden.",
   "blocked": [],
-  "last_run": "2026-12-21T20:21:27+00:00",
+  "last_run": "2026-12-21T20:59:27+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
