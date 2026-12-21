@@ -26,3 +26,4 @@ Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Rich
 ## Tägliche Prüfungen
 
 - 21.12.2026: erste Analyse, siehe oben.
+- 21.12.2026 abends: unverändert Bargeld. ETF-Flüsse gemischt (eine Zuflusswoche bis 12.12., danach wieder Abflüsse), Inflation hält eine Fed-Erhöhung im Januar offen. 0 von 4 Kaufbedingungen erfüllt.
