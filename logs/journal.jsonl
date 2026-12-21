@@ -2,3 +2,6 @@
 {"ts": "2026-12-21T17:06:36+00:00", "event": "ampel", "ampel": "gelb", "reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar."}
 {"ts": "2026-12-21T17:12:17+00:00", "event": "new_day", "equity": 100.0}
 {"ts": "2026-12-21T17:12:17+00:00", "event": "ampel", "ampel": "gelb", "reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar."}
+{"ts": "2026-12-21T17:24:39+00:00", "event": "new_day", "equity": 100.0}
+{"ts": "2026-12-21T17:24:39+00:00", "event": "ampel", "ampel": "gelb", "reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar."}
+{"ts": "2026-12-21T17:24:39+00:00", "event": "buy", "symbol": "ETH", "price": 1384.1327499999998, "eur": 15.4, "stop": 1292.93}

@@ -1,0 +1,25 @@
+{
+  "cash": 84.54337428923614,
+  "positions": {
+    "ETH": {
+      "units": 0.01112252096386655,
+      "entry": 1384.1327499999998,
+      "stop": 1292.932142857143,
+      "cost_eur": 15.456625710763852,
+      "opened": "2026-12-21T17:24:39+00:00"
+    }
+  },
+  "day": "2026-12-21",
+  "day_start_equity": 100.0,
+  "killed": false,
+  "last_exit_candle": {},
+  "created": "2026-12-21T17:24:39+00:00",
+  "ampel": "gelb",
+  "ampel_reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar.",
+  "blocked": [],
+  "last_run": "2026-12-21T17:24:39+00:00",
+  "start_prices": {
+    "BTC": 42071.6,
+    "ETH": 1382.75
+  }
+}
