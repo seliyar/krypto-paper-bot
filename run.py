@@ -1,0 +1,204 @@
+"""Ein Durchlauf des Paper-Trading-Bots. Wird alle 15 Minuten von GitHub Actions gestartet.
+
+Handelt nur mit Spielgeld. Es gibt hier keinen Code, der echte Orders sendet.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import sys
+import traceback
+from datetime import datetime, timezone
+from pathlib import Path
+
+from bot import config as C
+from bot import data, strategy
+
+ROOT = Path(__file__).parent
+STATE = ROOT / "state" / "state.json"
+CONTROL = ROOT / "state" / "control.json"
+TRADES = ROOT / "logs" / "trades.csv"
+EQUITY = ROOT / "logs" / "equity.csv"
+JOURNAL = ROOT / "logs" / "journal.jsonl"
+REPORT = ROOT / "REPORT.md"
+
+
+def now() -> datetime:
+    return datetime.now(timezone.utc)
+
+
+def load_json(path: Path, default: dict) -> dict:
+    return json.loads(path.read_text()) if path.exists() else default
+
+
+def save_json(path: Path, obj: dict) -> None:
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(obj, indent=2, ensure_ascii=False) + "\n")
+
+
+def journal(event: str, **kw) -> None:
+    JOURNAL.parent.mkdir(parents=True, exist_ok=True)
+    with JOURNAL.open("a") as f:
+        f.write(json.dumps({"ts": now().isoformat(timespec="seconds"), "event": event, **kw}, ensure_ascii=False) + "\n")
+
+
+def log_trade(row: dict) -> None:
+    new = not TRADES.exists()
+    with TRADES.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=["ts", "symbol", "side", "price", "units", "eur", "fee", "reason", "pnl_eur"])
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def default_state() -> dict:
+    return {
+        "cash": C.START_CAPITAL_EUR,
+        "positions": {},
+        "day": None,
+        "day_start_equity": C.START_CAPITAL_EUR,
+        "killed": False,
+        "last_exit_candle": {},
+        "created": now().isoformat(timespec="seconds"),
+    }
+
+
+def sell(state: dict, sym: str, price: float, reason: str) -> None:
+    pos = state["positions"].pop(sym)
+    fill = price * (1 - C.SLIPPAGE)
+    gross = pos["units"] * fill
+    fee = gross * C.FEE_RATE
+    state["cash"] += gross - fee
+    pnl = gross - fee - pos["cost_eur"]
+    log_trade({"ts": now().isoformat(timespec="seconds"), "symbol": sym, "side": "SELL", "price": round(fill, 2),
+               "units": pos["units"], "eur": round(gross, 2), "fee": round(fee, 4), "reason": reason,
+               "pnl_eur": round(pnl, 2)})
+    journal("sell", symbol=sym, price=fill, reason=reason, pnl_eur=round(pnl, 2))
+
+
+def buy(state: dict, sym: str, price: float, eur: float, stop: float) -> None:
+    fill = price * (1 + C.SLIPPAGE)
+    fee = eur * C.FEE_RATE
+    units = eur / fill
+    state["cash"] -= eur + fee
+    state["positions"][sym] = {"units": units, "entry": fill, "stop": stop, "cost_eur": eur + fee,
+                               "opened": now().isoformat(timespec="seconds")}
+    log_trade({"ts": now().isoformat(timespec="seconds"), "symbol": sym, "side": "BUY", "price": round(fill, 2),
+               "units": units, "eur": round(eur, 2), "fee": round(fee, 4), "reason": "Trend-Signal", "pnl_eur": ""})
+    journal("buy", symbol=sym, price=fill, eur=round(eur, 2), stop=round(stop, 2))
+
+
+def main() -> int:
+    for d in (STATE.parent, TRADES.parent):
+        d.mkdir(parents=True, exist_ok=True)
+    state = load_json(STATE, default_state())
+    control = load_json(CONTROL, {"trading_enabled": True, "reason": "", "reset_kill_switch": False})
+
+    if control.get("reset_kill_switch") and state["killed"]:
+        state["killed"] = False
+        control["reset_kill_switch"] = False
+        save_json(CONTROL, control)
+        journal("kill_switch_reset")
+
+    # Marktdaten holen
+    frames, prices = {}, {}
+    for pair, sym in C.PAIRS.items():
+        df = data.ohlc(pair, C.CANDLE_MINUTES)
+        frames[sym] = strategy.indicators(df.iloc[:-1])  # nur fertige Kerzen
+        prices[sym] = data.last_price(pair)
+
+    def equity() -> float:
+        return state["cash"] + sum(p["units"] * prices[s] for s, p in state["positions"].items())
+
+    today = now().date().isoformat()
+    if state["day"] != today:
+        state["day"] = today
+        state["day_start_equity"] = equity()
+        journal("new_day", equity=round(equity(), 2))
+
+    # 1) Not-Aus bei 15 % Gesamtverlust
+    if not state["killed"] and equity() <= C.START_CAPITAL_EUR * (1 - C.MAX_DRAWDOWN_KILL):
+        for sym in list(state["positions"]):
+            sell(state, sym, prices[sym], "NOT-AUS (-15 %)")
+        state["killed"] = True
+        journal("kill_switch", equity=round(equity(), 2))
+
+    # 2) Stops und Ausstiege
+    for sym in list(state["positions"]):
+        pos, last = state["positions"][sym], frames[sym].iloc[-1]
+        if prices[sym] <= pos["stop"]:
+            sell(state, sym, prices[sym], "Stop-Loss")
+        elif strategy.wants_long(last) is False:
+            sell(state, sym, prices[sym], "Trend vorbei")
+        else:
+            new_stop = last["close"] - C.STOP_ATR_MULT * last["atr"]
+            if new_stop > pos["stop"]:
+                pos["stop"] = new_stop
+        if sym not in state["positions"]:
+            state["last_exit_candle"][sym] = str(frames[sym].index[-1])
+
+    # 3) Einstiege, nur wenn alle Sperren frei sind
+    day_loss = 1 - equity() / state["day_start_equity"]
+    blocked = []
+    if state["killed"]:
+        blocked.append("Not-Aus aktiv")
+    if not control.get("trading_enabled", True):
+        blocked.append(f"von Claude/Seli pausiert: {control.get('reason', '')}")
+    if day_loss >= C.DAILY_LOSS_LIMIT:
+        blocked.append(f"Tagesverlust {day_loss:.1%}")
+
+    signals = {}
+    for sym, df in frames.items():
+        last = df.iloc[-1]
+        sig = strategy.wants_long(last)
+        signals[sym] = sig
+        if blocked or sig is not True or sym in state["positions"]:
+            continue
+        if state["last_exit_candle"].get(sym) == str(df.index[-1]):
+            continue  # nach Ausstieg nicht in derselben Tageskerze wieder rein
+        eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"])
+        if eur > 0:
+            buy(state, sym, prices[sym], eur, prices[sym] - C.STOP_ATR_MULT * last["atr"])
+
+    eq = equity()
+    new = not EQUITY.exists()
+    with EQUITY.open("a", newline="") as f:
+        w = csv.writer(f)
+        if new:
+            w.writerow(["ts", "equity", "cash"] + [f"{s}_price" for s in prices])
+        w.writerow([now().isoformat(timespec="seconds"), round(eq, 2), round(state["cash"], 2)]
+                   + [round(p, 2) for p in prices.values()])
+
+    state["last_run"] = now().isoformat(timespec="seconds")
+    save_json(STATE, state)
+    write_report(state, prices, signals, blocked, eq)
+    return 0
+
+
+def write_report(state, prices, signals, blocked, eq) -> None:
+    lines = [
+        "# Bot-Status (Paper-Trading, Spielgeld)",
+        "",
+        f"Letzter Lauf: {state['last_run']} UTC",
+        f"Kontowert: **{eq:.2f} €** (Start {C.START_CAPITAL_EUR:.0f} €, {eq / C.START_CAPITAL_EUR - 1:+.2%})",
+        f"Bargeld: {state['cash']:.2f} €",
+        f"Sperren: {', '.join(blocked) if blocked else 'keine'}",
+        "",
+        "| Münze | Kurs € | Signal | Position | Stop € |",
+        "|---|---|---|---|---|",
+    ]
+    for sym, p in prices.items():
+        pos = state["positions"].get(sym)
+        sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten"}[signals[sym]]
+        lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{pos['units']:.6f}' if pos else '-'} | "
+                     f"{f'{pos['stop']:,.2f}' if pos else '-'} |")
+    REPORT.write_text("\n".join(lines) + "\n")
+
+
+if __name__ == "__main__":
+    try:
+        sys.exit(main())
+    except Exception as e:
+        journal("error", error=str(e), trace=traceback.format_exc()[-1500:])
+        print(traceback.format_exc(), file=sys.stderr)
+        sys.exit(1)
