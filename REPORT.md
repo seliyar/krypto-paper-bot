@@ -1,18 +1,18 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2026-12-21T17:29:33+00:00 UTC
+Letzter Lauf: 2026-12-21T18:05:35+00:00 UTC
 
 ## Vergleich seit Start
 
 | Ansatz | Wert | Ergebnis |
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
-| Schneller Bot (4h, Experiment) | 99.90 € | -0.10% |
+| Schneller Bot (4h, Experiment) | 99.91 € | -0.09% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | -0.15% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | -0.29% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
-Begründung: Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar.
+Begründung: Weiter Abwärtstrend und ETF-Abflüsse nach der Fed-Zinserhöhung vom 9.12., dünner Feiertagshandel. Keine akute Einzelgefahr (kein großer Hack, kein Stablecoin-Depeg) gefunden.
 
 ## Tages-Bot
 
@@ -21,18 +21,18 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 42,046.90 | kein Trend | - | - |
-| ETH | 1,381.12 | kein Trend | - | - |
+| BTC | 41,905.30 | kein Trend | - | - |
+| ETH | 1,381.76 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
-Kontowert: **99.90 €** (Start 100 €, -0.10%), Bargeld 84.54 €
+Kontowert: **99.91 €** (Start 100 €, -0.09%), Bargeld 84.54 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 42,061.20 | kein Trend | - | - |
-| ETH | 1,381.12 | Aufwärtstrend | 0.011123 | 1,292.93 |
+| BTC | 41,905.30 | kein Trend | - | - |
+| ETH | 1,381.76 | Aufwärtstrend | 0.011123 | 1,292.93 |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 

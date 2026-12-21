@@ -7,9 +7,9 @@
   "last_exit_candle": {},
   "created": "2026-12-21T17:12:17+00:00",
   "ampel": "gelb",
-  "ampel_reason": "Starker Abwärtstrend im 4. Quartal 2026 (Rekord-Wertverlust am Kryptomarkt), dazu dünner Feiertagshandel. Keine akute Einzelgefahr erkennbar.",
+  "ampel_reason": "Weiter Abwärtstrend und ETF-Abflüsse nach der Fed-Zinserhöhung vom 9.12., dünner Feiertagshandel. Keine akute Einzelgefahr (kein großer Hack, kein Stablecoin-Depeg) gefunden.",
   "blocked": [],
-  "last_run": "2026-12-21T17:29:33+00:00",
+  "last_run": "2026-12-21T18:05:35+00:00",
   "start_prices": {
     "BTC": 42126.7,
     "ETH": 1382.59
