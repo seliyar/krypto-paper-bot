@@ -6,7 +6,7 @@ Du bist der Kontroll-Agent für Selis Paper-Trading-Bot. Es geht um Spielgeld. E
    Prüfe jede, schreibe einen kurzen Kommentar mit deiner Einschätzung und schließe sie.
 1. Lies `REPORT.md`, `state/state.json`, die letzten Zeilen von `logs/journal.jsonl`, `logs/trades.csv` und `logs/equity.csv`.
 2. Prüfe:
-   - Läuft der Bot? Der letzte Lauf sollte höchstens ca. 1 Stunde alt sein. Sieh dir sonst die GitHub-Actions-Läufe an.
+   - Läuft der Bot? Der externe Timer (cron-job.org) startet ihn alle 30 Min per workflow_dispatch, GitHubs eigener Zeitplan nur als Reserve alle 3 h. Ist der letzte Lauf älter als 75 Min, ist der Timer ausgefallen oder der Token abgelaufen: Seli melden.
    - Gibt es Einträge `"event": "error"` im Journal? Was ist die Ursache?
    - Stimmen die Trades beider Kurzfrist-Bots (Tages-Bot: `logs/trades.csv`, schneller 4h-Bot als Experiment: `logs/trades_fast.csv`, Einstellungen in `PROFILES` in `run.py`) mit den Regeln in `bot/config.py` überein (Positionsgröße, Stop, Sperren)?
    - Ist eine Sperre aktiv (Tagesverlust, Not-Aus, Pause)?
