@@ -272,7 +272,9 @@ def run_profile(name: str) -> dict:
             continue
         if state["last_exit_candle"].get(sym) == str(df.index[-1]):
             continue  # nach Ausstieg nicht in derselben Tageskerze wieder rein
-        eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"]) * size_factor
+        # Gelb halbiert nur Käufe; Shorts in voller Größe (Seli, 23.12.2026). Rot sperrt oben alles.
+        factor = 1.0 if (short_sig and sig is not True) else size_factor
+        eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"]) * factor
         if eur < C.MIN_ORDER_EUR:
             eur = 0
         if eur > 0 and sig is True:
