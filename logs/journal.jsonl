@@ -9,3 +9,5 @@
 {"ts": "2026-12-22T00:02:28+00:00", "event": "new_day", "equity": 99.98}
 {"ts": "2026-12-23T00:01:09+00:00", "event": "new_day", "equity": 100.0}
 {"ts": "2026-12-23T00:01:10+00:00", "event": "new_day", "equity": 100.63}
+{"ts": "2026-12-23T09:21:32+00:00", "event": "new_day", "equity": 100.0}
+{"ts": "2026-12-23T09:21:32+00:00", "event": "ampel", "ampel": "gelb", "reason": "Abends Kurssprung BTC +5,7 % (vermutlich Short-Eindeckung im dünnen Feiertagshandel), Abwärtstrend aber intakt, ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen."}

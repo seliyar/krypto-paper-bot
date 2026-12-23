@@ -1,0 +1,17 @@
+{
+  "cash": 100.0,
+  "positions": {},
+  "day": "2026-12-23",
+  "day_start_equity": 100.0,
+  "killed": false,
+  "last_exit_candle": {},
+  "created": "2026-12-23T09:21:32+00:00",
+  "ampel": "gelb",
+  "ampel_reason": "Abends Kurssprung BTC +5,7 % (vermutlich Short-Eindeckung im dünnen Feiertagshandel), Abwärtstrend aber intakt, ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen.",
+  "blocked": [],
+  "last_run": "2026-12-23T09:21:32+00:00",
+  "start_prices": {
+    "BTC": 44232.7,
+    "ETH": 1422.2
+  }
+}
