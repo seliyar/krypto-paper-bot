@@ -28,3 +28,4 @@ Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Rich
 - 21.12.2026: erste Analyse, siehe oben.
 - 21.12.2026 abends: unverändert Bargeld. ETF-Flüsse gemischt (eine Zuflusswoche bis 12.12., danach wieder Abflüsse), Inflation hält eine Fed-Erhöhung im Januar offen. 0 von 4 Kaufbedingungen erfüllt.
 - 22.12.2026 abends: unverändert Bargeld. ETF-Abflüsse am 18.12. (keine zwei Zuflusswochen), Fed-Chef Warsh signalisiert weitere Erhöhungen, BTC 42.026 € deutlich unter dem 50-Tage-Schnitt (53.806 €). 0 von 4 Kaufbedingungen erfüllt.
+- 23.12.2026 abends: unverändert Bargeld. Weitere ETF-Abflüsse (ca. 900 Mio. $ in der Woche), kein Signal einer Fed-Pause, keine neue Gesetzesinitiative. BTC 44.833 € nach Erholung weiter klar unter dem 50-Tage-Schnitt (53.332 €). 0 von 4 Kaufbedingungen erfüllt.
