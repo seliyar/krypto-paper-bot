@@ -35,6 +35,11 @@ PROFILES = {
     # Experiment (Seli, 21.12.2026): 4-Stunden-Kerzen. Backtest Aug–Dez 2026 negativ (-8 %), läuft trotzdem zum Vergleich.
     "schnell": {"label": "Schneller Bot (4h, Experiment)", "candle": 240, "fast": 20, "slow": 100, "stop": 3.0,
                 "state": "state/state_fast.json", "trades": "logs/trades_fast.csv", "equity": "logs/equity_fast.csv"},
+    # Experiment (Seli, 23.12.2026): Tages-Regeln, zusätzlich Shorts im Abwärtstrend. Kein Hebel,
+    # Short voll mit Bargeld gedeckt, Leihgebühren eingerechnet. Backtest 2025–2026: +10 % (max. -21 %).
+    "short": {"label": "Short-Bot (Tages, Experiment)", "candle": 1440, "fast": 20, "slow": 50, "stop": 2.5,
+              "shorts": True,
+              "state": "state/state_short.json", "trades": "logs/trades_short.csv", "equity": "logs/equity_short.csv"},
 }
 
 
@@ -92,7 +97,56 @@ def default_state() -> dict:
     }
 
 
+def pos_value(pos: dict, price: float) -> float:
+    """Wert einer Position: Long = Stückzahl x Kurs, Short = hinterlegtes Geld + Gewinn/Verlust."""
+    if pos.get("side") == "short":
+        return pos["collateral"] + pos["units"] * (pos["entry"] - price)
+    return pos["units"] * price
+
+
+def open_short(state: dict, sym: str, price: float, eur: float, stop: float) -> None:
+    fill = price * (1 - C.SLIPPAGE)
+    fee = eur * (C.FEE_RATE + C.MARGIN_OPEN_FEE)
+    units = eur / fill
+    state["cash"] -= eur + fee
+    state["positions"][sym] = {"side": "short", "units": units, "entry": fill, "stop": stop, "collateral": eur,
+                               "costs_eur": fee, "opened": now().isoformat(timespec="seconds"),
+                               "fees_until": now().isoformat(timespec="seconds")}
+    log_trade({"ts": now().isoformat(timespec="seconds"), "symbol": sym, "side": "SHORT", "price": round(fill, 2),
+               "units": units, "eur": round(eur, 2), "fee": round(fee, 4), "reason": "Abwärtstrend", "pnl_eur": ""})
+    journal("short", symbol=sym, price=fill, eur=round(eur, 2), stop=round(stop, 2))
+    alarm(f"Short {sym} für {eur:.2f} € zu {fill:,.2f} €, Stop {stop:,.2f} €")
+
+
+def charge_rollover(state: dict) -> None:
+    """Leihgebühr für offene Shorts seit der letzten Abrechnung (anteilig je 4 Stunden)."""
+    for sym, pos in state["positions"].items():
+        if pos.get("side") != "short":
+            continue
+        hours = (now() - datetime.fromisoformat(pos["fees_until"])).total_seconds() / 3600
+        fee = pos["units"] * pos["entry"] * C.MARGIN_ROLLOVER_4H * hours / 4
+        state["cash"] -= fee
+        pos["costs_eur"] += fee
+        pos["fees_until"] = now().isoformat(timespec="seconds")
+
+
+def cover(state: dict, sym: str, price: float, reason: str) -> None:
+    pos = state["positions"].pop(sym)
+    fill = price * (1 + C.SLIPPAGE)
+    fee = pos["units"] * fill * C.FEE_RATE
+    gain = pos["units"] * (pos["entry"] - fill) - fee
+    state["cash"] += pos["collateral"] + gain
+    pnl = gain - pos["costs_eur"]
+    log_trade({"ts": now().isoformat(timespec="seconds"), "symbol": sym, "side": "COVER", "price": round(fill, 2),
+               "units": pos["units"], "eur": round(pos["units"] * fill, 2), "fee": round(fee, 4), "reason": reason,
+               "pnl_eur": round(pnl, 2)})
+    journal("cover", symbol=sym, price=fill, reason=reason, pnl_eur=round(pnl, 2))
+    alarm(f"Short {sym} geschlossen ({reason}) zu {fill:,.2f} €, Ergebnis {pnl:+.2f} €")
+
+
 def sell(state: dict, sym: str, price: float, reason: str) -> None:
+    if state["positions"][sym].get("side") == "short":
+        return cover(state, sym, price, reason)
     pos = state["positions"].pop(sym)
     fill = price * (1 - C.SLIPPAGE)
     gross = pos["units"] * fill
@@ -140,8 +194,10 @@ def run_profile(name: str) -> dict:
         prices[sym] = data.last_price(pair)
 
     def equity() -> float:
-        return state["cash"] + sum(p["units"] * prices[s] for s, p in state["positions"].items())
+        return state["cash"] + sum(pos_value(p, prices[s]) for s, p in state["positions"].items())
 
+    shorts = pr.get("shorts", False)
+    charge_rollover(state)
     today = now().date().isoformat()
     if state["day"] != today:
         state["day"] = today
@@ -159,7 +215,14 @@ def run_profile(name: str) -> dict:
     # 2) Stops und Ausstiege
     for sym in list(state["positions"]):
         pos, last = state["positions"][sym], frames[sym].iloc[-1]
-        if prices[sym] <= pos["stop"]:
+        if pos.get("side") == "short":
+            if prices[sym] >= pos["stop"]:
+                sell(state, sym, prices[sym], "Stop-Loss")
+            elif strategy.wants_short(last) is False:
+                sell(state, sym, prices[sym], "Abwärtstrend vorbei")
+            else:
+                pos["stop"] = min(pos["stop"], last["close"] + C.STOP_ATR_MULT * last["atr"])
+        elif prices[sym] <= pos["stop"]:
             sell(state, sym, prices[sym], "Stop-Loss")
         elif strategy.wants_long(last) is False:
             sell(state, sym, prices[sym], "Trend vorbei")
@@ -203,16 +266,19 @@ def run_profile(name: str) -> dict:
     for sym, df in frames.items():
         last = df.iloc[-1]
         sig = strategy.wants_long(last)
-        signals[sym] = sig
-        if blocked or sig is not True or sym in state["positions"]:
+        short_sig = shorts and strategy.wants_short(last) is True
+        signals[sym] = "short" if short_sig else sig
+        if blocked or not (sig is True or short_sig) or sym in state["positions"]:
             continue
         if state["last_exit_candle"].get(sym) == str(df.index[-1]):
             continue  # nach Ausstieg nicht in derselben Tageskerze wieder rein
         eur = strategy.position_size_eur(equity(), prices[sym], last["atr"], state["cash"]) * size_factor
         if eur < C.MIN_ORDER_EUR:
             eur = 0
-        if eur > 0:
+        if eur > 0 and sig is True:
             buy(state, sym, prices[sym], eur, prices[sym] - C.STOP_ATR_MULT * last["atr"])
+        elif eur > 0:
+            open_short(state, sym, prices[sym], eur, prices[sym] + C.STOP_ATR_MULT * last["atr"])
 
     # Kurssprung gegenüber ca. 1 Stunde vorher (nur einmal, beim Tages-Bot)
     if name == "tages" and EQUITY.exists():
@@ -304,8 +370,10 @@ def write_report(results: list[dict], lt=None) -> None:
                   "| Münze | Kurs € | Signal | Position | Stop € |", "|---|---|---|---|---|"]
         for sym, p in r["prices"].items():
             pos = st["positions"].get(sym)
-            sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten"}[r["signals"][sym]]
-            lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{pos['units']:.6f}' if pos else '-'} | "
+            sig = {True: "Aufwärtstrend", False: "kein Trend", None: "zu wenig Daten",
+                   "short": "Abwärtstrend (Short)"}[r["signals"][sym]]
+            kind = "Short " if pos and pos.get("side") == "short" else ""
+            lines.append(f"| {sym} | {p:,.2f} | {sig} | {f'{kind}{pos['units']:.6f}' if pos else '-'} | "
                          f"{f'{pos['stop']:,.2f}' if pos else '-'} |")
     if lt:
         lines += longterm.report_lines(lt)

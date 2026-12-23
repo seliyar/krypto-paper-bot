@@ -27,6 +27,13 @@ def wants_long(row: pd.Series) -> bool | None:
     return bool(row["close"] > row["sma_slow"] and row["sma_fast"] > row["sma_slow"])
 
 
+def wants_short(row: pd.Series) -> bool | None:
+    """Spiegelbild von wants_long: True = im Abwärtstrend (Short halten/eröffnen)."""
+    if pd.isna(row["sma_slow"]) or pd.isna(row["atr"]):
+        return None
+    return bool(row["close"] < row["sma_slow"] and row["sma_fast"] < row["sma_slow"])
+
+
 def position_size_eur(equity: float, price: float, atr: float, cash: float) -> float:
     """Wie viel EUR kaufen, damit ein Stop-Treffer höchstens RISK_PER_TRADE kostet."""
     stop_dist = C.STOP_ATR_MULT * atr
