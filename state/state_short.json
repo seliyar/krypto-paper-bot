@@ -1,5 +1,5 @@
 {
-  "cash": 70.94643429020894,
+  "cash": 70.94570291127458,
   "positions": {
     "BTC": {
       "side": "short",
@@ -7,9 +7,9 @@
       "entry": 44123.931899999996,
       "stop": 49986.31428571428,
       "collateral": 15.182699650113559,
-      "costs_eur": 0.07143123221259355,
+      "costs_eur": 0.07181523154715912,
       "opened": "2026-12-23T09:25:24+00:00",
-      "fees_until": "2026-12-23T19:30:57+00:00"
+      "fees_until": "2026-12-23T20:01:18+00:00"
     },
     "ETH": {
       "side": "short",
@@ -17,9 +17,9 @@
       "entry": 1420.40817,
       "stop": 1628.7067857142856,
       "collateral": 13.734815568393326,
-      "costs_eur": 0.06461925907156114,
+      "costs_eur": 0.06496663867136696,
       "opened": "2026-12-23T09:25:24+00:00",
-      "fees_until": "2026-12-23T19:30:57+00:00"
+      "fees_until": "2026-12-23T20:01:18+00:00"
     }
   },
   "day": "2026-12-23",
@@ -30,7 +30,7 @@
   "ampel": "gelb",
   "ampel_reason": "Abends Kurssprung BTC +5,7 % (vermutlich Short-Eindeckung im dünnen Feiertagshandel), Abwärtstrend aber intakt, ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen.",
   "blocked": [],
-  "last_run": "2026-12-23T19:30:57+00:00",
+  "last_run": "2026-12-23T20:01:18+00:00",
   "start_prices": {
     "BTC": 44232.7,
     "ETH": 1422.2
