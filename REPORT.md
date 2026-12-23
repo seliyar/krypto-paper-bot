@@ -1,6 +1,6 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2026-12-23T09:21:31+00:00 UTC
+Letzter Lauf: 2026-12-23T09:25:23+00:00 UTC
 
 ## Vergleich seit Start
 
@@ -8,9 +8,9 @@ Letzter Lauf: 2026-12-23T09:21:31+00:00 UTC
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
 | Schneller Bot (4h, Experiment) | 100.36 € | +0.36% |
-| Short-Bot (Tages, Experiment) | 100.00 € | +0.00% |
+| Short-Bot (Tages, Experiment) | 99.85 € | -0.15% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +3.93% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +3.84% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Abends Kurssprung BTC +5,7 % (vermutlich Short-Eindeckung im dünnen Feiertagshandel), Abwärtstrend aber intakt, ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen.
@@ -22,8 +22,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,232.70 | kein Trend | - | - |
-| ETH | 1,422.20 | kein Trend | - | - |
+| BTC | 44,168.10 | kein Trend | - | - |
+| ETH | 1,421.83 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
@@ -32,18 +32,18 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,232.70 | kein Trend | - | - |
-| ETH | 1,422.20 | Aufwärtstrend | 0.011123 | 1,332.05 |
+| BTC | 44,168.10 | kein Trend | - | - |
+| ETH | 1,421.83 | Aufwärtstrend | 0.011123 | 1,332.05 |
 
 ## Short-Bot (Tages, Experiment)
 
-Kontowert: **100.00 €** (Start 100 €, +0.00%), Bargeld 100.00 €
+Kontowert: **99.85 €** (Start 100 €, -0.15%), Bargeld 70.96 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,232.70 | Abwärtstrend (Short) | - | - |
-| ETH | 1,422.20 | Abwärtstrend (Short) | - | - |
+| BTC | 44,168.10 | Abwärtstrend (Short) | Short 0.000344 | 49,986.31 |
+| ETH | 1,421.83 | Abwärtstrend (Short) | Short 0.009670 | 1,628.71 |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
