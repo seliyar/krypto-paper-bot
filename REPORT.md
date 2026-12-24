@@ -1,6 +1,6 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2026-12-24T02:01:06+00:00 UTC
+Letzter Lauf: 2026-12-24T02:31:05+00:00 UTC
 
 ## Vergleich seit Start
 
@@ -8,9 +8,9 @@ Letzter Lauf: 2026-12-24T02:01:06+00:00 UTC
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
 | Schneller Bot (4h, Experiment) | 100.47 € | +0.47% |
-| Short-Bot (Tages, Experiment) | 99.77 € | -0.23% |
+| Short-Bot (Tages, Experiment) | 99.74 € | -0.26% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +4.07% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +4.15% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten (ca. 900 Mio. $ in der Woche), Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Kein akutes Einzelereignis.
@@ -22,8 +22,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,055.00 | kein Trend | - | - |
-| ETH | 1,431.83 | kein Trend | - | - |
+| BTC | 44,107.40 | kein Trend | - | - |
+| ETH | 1,432.26 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
@@ -32,18 +32,18 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,055.00 | kein Trend | - | - |
-| ETH | 1,431.83 | Aufwärtstrend | 0.011123 | 1,332.05 |
+| BTC | 44,107.40 | kein Trend | - | - |
+| ETH | 1,432.26 | Aufwärtstrend | 0.011123 | 1,332.05 |
 
 ## Short-Bot (Tages, Experiment)
 
-Kontowert: **99.77 €** (Start 100 €, -0.23%), Bargeld 70.94 €
+Kontowert: **99.74 €** (Start 100 €, -0.26%), Bargeld 70.94 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,055.00 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,431.83 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
+| BTC | 44,107.40 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,432.26 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
