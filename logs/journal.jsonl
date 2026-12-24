@@ -13,3 +13,6 @@
 {"ts": "2026-12-23T09:21:32+00:00", "event": "ampel", "ampel": "gelb", "reason": "Abends Kurssprung BTC +5,7 % (vermutlich Short-Eindeckung im dünnen Feiertagshandel), Abwärtstrend aber intakt, ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen."}
 {"ts": "2026-12-23T09:25:24+00:00", "event": "short", "symbol": "BTC", "price": 44123.931899999996, "eur": 15.18, "stop": 49986.31}
 {"ts": "2026-12-23T09:25:24+00:00", "event": "short", "symbol": "ETH", "price": 1420.40817, "eur": 13.73, "stop": 1628.71}
+{"ts": "2026-12-24T00:01:15+00:00", "event": "new_day", "equity": 100.0}
+{"ts": "2026-12-24T00:01:16+00:00", "event": "new_day", "equity": 100.44}
+{"ts": "2026-12-24T00:01:16+00:00", "event": "new_day", "equity": 99.78}
