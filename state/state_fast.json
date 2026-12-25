@@ -24,7 +24,7 @@
   "ampel": "gelb",
   "ampel_reason": "Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Großer Optionsverfall am 25.12. kann Kurse stark schwanken lassen.",
   "blocked": [],
-  "last_run": "2026-12-25T20:01:08+00:00",
+  "last_run": "2026-12-25T20:30:58+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
