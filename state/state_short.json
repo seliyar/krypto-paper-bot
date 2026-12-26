@@ -1,5 +1,5 @@
 {
-  "cash": 70.87122272240497,
+  "cash": 70.87049317132632,
   "positions": {
     "BTC": {
       "side": "short",
@@ -7,9 +7,9 @@
       "entry": 44123.931899999996,
       "stop": 49472.425,
       "collateral": 15.182699650113559,
-      "costs_eur": 0.11091991672893864,
+      "costs_eur": 0.11130295637707896,
       "opened": "2026-12-23T09:25:24+00:00",
-      "fees_until": "2026-12-25T23:31:03+00:00"
+      "fees_until": "2026-12-26T00:01:19+00:00"
     },
     "ETH": {
       "side": "short",
@@ -17,20 +17,20 @@
       "entry": 1420.40817,
       "stop": 1622.9596428571429,
       "collateral": 13.734815568393326,
-      "costs_eur": 0.10034214235912498,
+      "costs_eur": 0.10068865378963221,
       "opened": "2026-12-23T09:25:24+00:00",
-      "fees_until": "2026-12-25T23:31:03+00:00"
+      "fees_until": "2026-12-26T00:01:19+00:00"
     }
   },
-  "day": "2026-12-25",
-  "day_start_equity": 98.86291694488668,
+  "day": "2026-12-26",
+  "day_start_equity": 98.31182387505234,
   "killed": false,
   "last_exit_candle": {},
   "created": "2026-12-23T09:21:32+00:00",
   "ampel": "gelb",
   "ampel_reason": "Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Großer Optionsverfall am 25.12. kann Kurse stark schwanken lassen.",
   "blocked": [],
-  "last_run": "2026-12-25T23:31:03+00:00",
+  "last_run": "2026-12-26T00:01:19+00:00",
   "start_prices": {
     "BTC": 44232.7,
     "ETH": 1422.2
