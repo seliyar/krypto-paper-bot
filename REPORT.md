@@ -1,6 +1,6 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2026-12-26T19:30:59+00:00 UTC
+Letzter Lauf: 2026-12-26T20:01:19+00:00 UTC
 
 ## Vergleich seit Start
 
@@ -10,7 +10,7 @@ Letzter Lauf: 2026-12-26T19:30:59+00:00 UTC
 | Schneller Bot (4h, Experiment) | 100.89 € | +0.89% |
 | Short-Bot (Tages, Experiment) | 98.51 € | -1.49% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +8.20% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +8.22% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Großer Optionsverfall am 25.12. kann Kurse stark schwanken lassen.
@@ -22,8 +22,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,211.30 | kein Trend | - | - |
-| ETH | 1,475.23 | kein Trend | - | - |
+| BTC | 46,195.20 | kein Trend | - | - |
+| ETH | 1,476.25 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
@@ -32,8 +32,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,211.30 | Aufwärtstrend | 0.000349 | 44,561.30 |
-| ETH | 1,475.23 | Aufwärtstrend | 0.011123 | 1,419.85 |
+| BTC | 46,194.80 | Aufwärtstrend | 0.000349 | 44,561.30 |
+| ETH | 1,476.25 | Aufwärtstrend | 0.011123 | 1,419.85 |
 
 ## Short-Bot (Tages, Experiment)
 
@@ -42,8 +42,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,211.30 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,475.23 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
+| BTC | 46,194.80 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,476.25 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
