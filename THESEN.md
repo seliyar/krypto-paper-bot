@@ -32,3 +32,10 @@ Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Rich
 - 24.12.2026 abends: unverändert Bargeld. ETF-Abflüsse halten an (über 7 Mrd. $ im Jahr 2026), keine Fed-Pause in Sicht, CLARITY Act weiter blockiert. BTC 44.046 € klar unter dem 50-Tage-Schnitt (52.833 €). 0 von 4 Kaufbedingungen erfüllt.
 - 25.12.2026 abends: unverändert Bargeld. Weihnachten ruhig mit dünnem Handel, ETF-Abflüsse in der Feiertagswoche, keine Fed-Pause in Sicht, CLARITY Act weiter verzögert. BTC 45.971 € weiter klar unter dem 50-Tage-Schnitt (52.321 €). 0 von 4 Kaufbedingungen erfüllt.
 - 26.12.2026 abends: unverändert Bargeld. Ruhiger Feiertagshandel, ETF-Flüsse weiter schwach (keine zwei Zuflusswochen in Folge), keine Fed-Pause signalisiert, keine neue Gesetzesinitiative. BTC 46.614 € weiter klar unter dem 50-Tage-Schnitt (51.899 €). 0 von 4 Kaufbedingungen erfüllt.
+- 27.12.2026 abends: unverändert Bargeld. Spot-Bitcoin-ETFs verloren in der Weihnachtswoche rund 780 Mio. $ (keine zwei Zuflusswochen), keine Fed-Pause signalisiert, CLARITY Act verfällt am 3. Januar ohne neuen Anlauf. BTC 46.083 € weiter klar unter dem 50-Tage-Schnitt (51.461 €). 0 von 4 Kaufbedingungen erfüllt.
+
+## Wochenrückblick 21.–27.12.2026
+- Depot: 100 % Bargeld, 100,00 €, keine Aufträge. 0 von 4 Kaufbedingungen an jedem Tag der Woche.
+- Markt: BTC erholte sich von 42.026 € (22.12.) auf 46.083 € (+9,7 %), ETH von ca. 1.466 € auf 1.475 € (seitwärts). Beide blieben die ganze Woche unter ihrem 50-Tage-Schnitt; der Abstand bei BTC schrumpfte von 22 % auf 10 %.
+- Makro: ETF-Abflüsse in beiden Wochen (zuletzt ca. 780 Mio. $ in der Feiertagswoche), Fed nach der Erhöhung vom 9.12. weiter auf Straffungskurs, CLARITY Act blockiert. Dünner Feiertagshandel macht Kursbewegungen wenig aussagekräftig.
+- Einordnung: Abwarten war richtig, weil die Erholung ohne Zuflüsse und ohne Rückenwind der Notenbank lief. Nächste Woche beobachten: ETF-Flüsse nach Neujahr, Ablauf des CLARITY Act am 3.1., Fed-Protokoll Anfang Januar, BTC über 51.500 € (50-Tage-Schnitt).
