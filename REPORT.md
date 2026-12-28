@@ -1,16 +1,16 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2026-12-28T05:31:07+00:00 UTC
+Letzter Lauf: 2026-12-28T06:01:18+00:00 UTC
 
 ## Vergleich seit Start
 
 | Ansatz | Wert | Ergebnis |
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
-| Schneller Bot (4h, Experiment) | 100.31 € | +0.31% |
-| Short-Bot (Tages, Experiment) | 99.00 € | -1.00% |
+| Schneller Bot (4h, Experiment) | 100.38 € | +0.38% |
+| Short-Bot (Tages, Experiment) | 98.94 € | -1.06% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +6.28% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +6.50% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Großer Optionsverfall am 25.12. kann Kurse stark schwanken lassen.
@@ -22,28 +22,28 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 45,211.30 | kein Trend | - | - |
-| ETH | 1,455.02 | kein Trend | - | - |
+| BTC | 45,317.60 | kein Trend | - | - |
+| ETH | 1,457.51 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
-Kontowert: **100.31 €** (Start 100 €, +0.31%), Bargeld 68.37 €
+Kontowert: **100.38 €** (Start 100 €, +0.38%), Bargeld 68.37 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 45,211.30 | Aufwärtstrend | 0.000349 | 44,998.42 |
-| ETH | 1,455.02 | Aufwärtstrend | 0.011123 | 1,439.06 |
+| BTC | 45,324.00 | Aufwärtstrend | 0.000349 | 44,998.42 |
+| ETH | 1,457.51 | Aufwärtstrend | 0.011123 | 1,439.06 |
 
 ## Short-Bot (Tages, Experiment)
 
-Kontowert: **99.00 €** (Start 100 €, -1.00%), Bargeld 70.79 €
+Kontowert: **98.94 €** (Start 100 €, -1.06%), Bargeld 70.79 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 45,211.30 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,455.02 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
+| BTC | 45,324.00 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,457.51 | Abwärtstrend (Short) | Short 0.009670 | 1,622.96 |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
