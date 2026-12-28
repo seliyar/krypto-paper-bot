@@ -29,3 +29,5 @@
 {"ts": "2026-12-28T00:01:11+00:00", "event": "new_day", "equity": 100.0}
 {"ts": "2026-12-28T00:01:11+00:00", "event": "new_day", "equity": 100.8}
 {"ts": "2026-12-28T00:01:12+00:00", "event": "new_day", "equity": 98.57}
+{"ts": "2026-12-28T07:31:00+00:00", "event": "sell", "symbol": "ETH", "price": 1434.1544099999999, "reason": "Stop-Loss", "pnl_eur": 0.43}
+{"ts": "2026-12-28T07:31:00+00:00", "event": "sell", "symbol": "BTC", "price": 44845.6095, "reason": "Stop-Loss", "pnl_eur": -0.6}
