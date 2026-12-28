@@ -4,14 +4,14 @@
     "BTC": {
       "units": 0.0004928938215900195,
       "entry": 44931.886999999995,
-      "stop": 43514.921428571426,
+      "stop": 43636.24285714285,
       "cost_eur": 22.235236092659637,
       "opened": "2026-12-28T08:01:23+00:00"
     },
     "ETH": {
       "units": 0.015171305381900362,
       "entry": 1433.0816499999999,
-      "stop": 1379.7107142857144,
+      "stop": 1388.077142857143,
       "cost_eur": 21.828686226745038,
       "opened": "2026-12-28T08:01:23+00:00"
     }
@@ -27,7 +27,7 @@
   "ampel": "gelb",
   "ampel_reason": "Abwärtstrend intakt, anhaltende ETF-Abflüsse vor Weihnachten, Fed signalisiert weitere Zinserhöhungen, dünner Feiertagshandel. Großer Optionsverfall am 25.12. kann Kurse stark schwanken lassen.",
   "blocked": [],
-  "last_run": "2026-12-28T19:31:00+00:00",
+  "last_run": "2026-12-28T20:01:11+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
