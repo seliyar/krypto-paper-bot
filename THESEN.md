@@ -35,6 +35,7 @@ Kurz gesagt: Zinsen, Geldflüsse und Politik zeigen gerade alle in dieselbe Rich
 - 27.12.2026 abends: unverändert Bargeld. Spot-Bitcoin-ETFs verloren in der Weihnachtswoche rund 780 Mio. $ (keine zwei Zuflusswochen), keine Fed-Pause signalisiert, CLARITY Act verfällt am 3. Januar ohne neuen Anlauf. BTC 46.083 € weiter klar unter dem 50-Tage-Schnitt (51.461 €). 0 von 4 Kaufbedingungen erfüllt.
 - 28.12.2026 abends: unverändert Bargeld. ETF-Abflüsse halten zum Jahresende an (2026 netto rund 7,5 Mrd. $ aus Spot-Bitcoin-ETFs), keine Fed-Pause signalisiert, CLARITY Act ohne neuen Anlauf. BTC 45.469 € weiter klar unter dem 50-Tage-Schnitt (51.021 €). 0 von 4 Kaufbedingungen erfüllt.
 - 29.12.2026 abends: unverändert Bargeld. Keine neuen Zuflusswochen bei den Spot-Bitcoin-ETFs, keine Fed-Pause signalisiert, keine neue Gesetzesinitiative. BTC 44.961 € weiter klar unter dem 50-Tage-Schnitt (50.598 €). 0 von 4 Kaufbedingungen erfüllt.
+- 30.12.2026 abends: unverändert Bargeld. Weiter Abflüsse bei den Spot-Bitcoin-ETFs zum Jahresende (erstes Jahr mit Netto-Abflüssen), Fed bleibt bei „länger hoch“, CLARITY Act ohne neuen Anlauf. BTC 45.530 € weiter unter dem 50-Tage-Schnitt (50.160 €). 0 von 4 Kaufbedingungen erfüllt.
 
 ## Wochenrückblick 21.–27.12.2026
 - Depot: 100 % Bargeld, 100,00 €, keine Aufträge. 0 von 4 Kaufbedingungen an jedem Tag der Woche.
