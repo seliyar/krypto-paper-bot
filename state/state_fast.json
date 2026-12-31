@@ -27,7 +27,7 @@
   "ampel": "gelb",
   "ampel_reason": "Kräftige Erholung seit 30.12. abends (BTC ca. +6 %, ETH ca. +5 %), ausgelöst durch Forschung, die Sorgen um Quantencomputer-Risiken für Bitcoin dämpft. Ein einzelner Nachrichten-Sprung im dünnen Jahresend-Handel; Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Fed bleibt restriktiv, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.",
   "blocked": [],
-  "last_run": "2026-12-31T09:01:33+00:00",
+  "last_run": "2026-12-31T09:30:58+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
