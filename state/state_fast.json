@@ -16,8 +16,8 @@
       "opened": "2026-12-28T08:01:23+00:00"
     }
   },
-  "day": "2026-12-31",
-  "day_start_equity": 101.8424119601768,
+  "day": "2027-01-01",
+  "day_start_equity": 101.87555601702931,
   "killed": false,
   "last_exit_candle": {
     "ETH": "2026-12-28 00:00:00+00:00",
@@ -27,7 +27,7 @@
   "ampel": "gelb",
   "ampel_reason": "Kräftige Erholung seit 30.12. abends (BTC ca. +6 %, ETH ca. +5 %), ausgelöst durch Forschung, die Sorgen um Quantencomputer-Risiken für Bitcoin dämpft. Ein einzelner Nachrichten-Sprung im dünnen Jahresend-Handel; Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Fed bleibt restriktiv, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.",
   "blocked": [],
-  "last_run": "2026-12-31T23:31:08+00:00",
+  "last_run": "2027-01-01T00:01:25+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
