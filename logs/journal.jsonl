@@ -47,3 +47,4 @@
 {"ts": "2027-01-01T00:01:25+00:00", "event": "new_day", "equity": 101.88}
 {"ts": "2027-01-01T00:01:25+00:00", "event": "new_day", "equity": 97.76}
 {"ts": "2027-01-01T21:30:59+00:00", "event": "sell", "symbol": "BTC", "price": 45470.5839, "reason": "Stop-Loss", "pnl_eur": 0.09}
+{"ts": "2027-01-01T23:31:00+00:00", "event": "sell", "symbol": "ETH", "price": 1464.89364, "reason": "Stop-Loss", "pnl_eur": 0.31}
