@@ -1,16 +1,16 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2027-01-01T12:30:57+00:00 UTC
+Letzter Lauf: 2027-01-01T13:01:10+00:00 UTC
 
 ## Vergleich seit Start
 
 | Ansatz | Wert | Ergebnis |
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
-| Schneller Bot (4h, Experiment) | 102.17 € | +2.17% |
-| Short-Bot (Tages, Experiment) | 97.71 € | -2.29% |
+| Schneller Bot (4h, Experiment) | 102.15 € | +2.15% |
+| Short-Bot (Tages, Experiment) | 97.74 € | -2.26% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +11.18% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +11.15% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Kräftige Erholung seit 30.12. abends (BTC ca. +6 %, ETH ca. +5 %), ausgelöst durch Forschung, die Sorgen um Quantencomputer-Risiken für Bitcoin dämpft. Ein einzelner Nachrichten-Sprung im dünnen Jahresend-Handel; Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Fed bleibt restriktiv, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.
@@ -22,28 +22,28 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,962.90 | kein Trend | - | - |
-| ETH | 1,532.95 | kein Trend | - | - |
+| BTC | 46,898.00 | kein Trend | - | - |
+| ETH | 1,534.30 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
-Kontowert: **102.17 €** (Start 100 €, +2.17%), Bargeld 55.76 €
+Kontowert: **102.15 €** (Start 100 €, +2.15%), Bargeld 55.76 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,962.90 | Aufwärtstrend | 0.000493 | 46,098.86 |
-| ETH | 1,532.95 | Aufwärtstrend | 0.015171 | 1,471.84 |
+| BTC | 46,885.50 | Aufwärtstrend | 0.000493 | 46,098.86 |
+| ETH | 1,534.30 | Aufwärtstrend | 0.015171 | 1,471.84 |
 
 ## Short-Bot (Tages, Experiment)
 
-Kontowert: **97.71 €** (Start 100 €, -2.29%), Bargeld 83.51 €
+Kontowert: **97.74 €** (Start 100 €, -2.26%), Bargeld 83.51 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 46,962.90 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,533.69 | kein Trend | - | - |
+| BTC | 46,885.50 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,534.30 | kein Trend | - | - |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
