@@ -1,6 +1,6 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2027-01-02T12:57:50+00:00 UTC
+Letzter Lauf: 2027-01-02T13:01:04+00:00 UTC
 
 ## Vergleich seit Start
 
@@ -22,8 +22,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,593.80 | kein Trend | - | - |
-| ETH | 1,448.10 | kein Trend | - | - |
+| BTC | 44,601.80 | kein Trend | - | - |
+| ETH | 1,448.03 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
@@ -32,8 +32,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,593.80 | Aufwärtstrend | 0.000444 | 42,507.70 |
-| ETH | 1,448.10 | Aufwärtstrend | 0.010839 | 1,378.71 |
+| BTC | 44,601.80 | Aufwärtstrend | 0.000444 | 42,507.70 |
+| ETH | 1,448.03 | Aufwärtstrend | 0.010839 | 1,378.71 |
 
 ## Short-Bot (Tages, Experiment)
 
@@ -42,8 +42,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,593.80 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,448.10 | kein Trend | - | - |
+| BTC | 44,601.80 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,448.03 | kein Trend | - | - |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
