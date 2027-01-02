@@ -9,7 +9,7 @@
   "ampel": "gelb",
   "ampel_reason": "Rücksetzer am Neujahrsabend (BTC ca. -3 % von 20:45 bis 21:30 UTC) ohne erkennbaren Nachrichten-Auslöser, dünner Feiertagshandel; gibt einen Teil der Erholung seit 30.12. ab. Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Märkte erwarten mögliche Fed-Zinserhöhung im Januar, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.",
   "blocked": [],
-  "last_run": "2027-01-02T09:48:57+00:00",
+  "last_run": "2027-01-02T10:01:05+00:00",
   "start_prices": {
     "BTC": 42126.7,
     "ETH": 1382.59
