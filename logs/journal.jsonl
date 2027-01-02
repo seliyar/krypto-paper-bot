@@ -55,3 +55,5 @@
 {"ts": "2027-01-02T00:01:11+00:00", "event": "new_day", "equity": 98.43}
 {"ts": "2027-01-02T08:01:00+00:00", "event": "sell", "symbol": "BTC", "price": 44306.9487, "reason": "Trend vorbei", "pnl_eur": -0.36}
 {"ts": "2027-01-02T12:01:08+00:00", "event": "buy", "symbol": "BTC", "price": 44769.825099999995, "eur": 19.86, "stop": 42482.0}
+{"ts": "2027-01-02T16:01:10+00:00", "event": "sell", "symbol": "ETH", "price": 1420.41816, "reason": "Trend vorbei", "pnl_eur": -0.66}
+{"ts": "2027-01-02T16:01:10+00:00", "event": "sell", "symbol": "BTC", "price": 44572.2831, "reason": "Trend vorbei", "pnl_eur": -0.25}
