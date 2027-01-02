@@ -48,3 +48,8 @@
 {"ts": "2027-01-01T00:01:25+00:00", "event": "new_day", "equity": 97.76}
 {"ts": "2027-01-01T21:30:59+00:00", "event": "sell", "symbol": "BTC", "price": 45470.5839, "reason": "Stop-Loss", "pnl_eur": 0.09}
 {"ts": "2027-01-01T23:31:00+00:00", "event": "sell", "symbol": "ETH", "price": 1464.89364, "reason": "Stop-Loss", "pnl_eur": 0.31}
+{"ts": "2027-01-02T00:01:10+00:00", "event": "new_day", "equity": 100.0}
+{"ts": "2027-01-02T00:01:11+00:00", "event": "new_day", "equity": 100.22}
+{"ts": "2027-01-02T00:01:11+00:00", "event": "buy", "symbol": "BTC", "price": 44913.26839999999, "eur": 16.66, "stop": 42168.91}
+{"ts": "2027-01-02T00:01:11+00:00", "event": "buy", "symbol": "ETH", "price": 1469.7582899999998, "eur": 15.93, "stop": 1376.0}
+{"ts": "2027-01-02T00:01:11+00:00", "event": "new_day", "equity": 98.43}
