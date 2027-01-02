@@ -1,5 +1,5 @@
 {
-  "cash": 83.86937492002082,
+  "cash": 63.92732422275557,
   "positions": {
     "ETH": {
       "units": 0.010839194830150316,
@@ -7,6 +7,13 @@
       "stop": 1378.7071428571428,
       "cost_eur": 15.994720444372721,
       "opened": "2027-01-02T00:01:11+00:00"
+    },
+    "BTC": {
+      "units": 0.00044366043985463147,
+      "entry": 44769.825099999995,
+      "stop": 42481.99999999999,
+      "cost_eur": 19.94205069726524,
+      "opened": "2027-01-02T12:01:08+00:00"
     }
   },
   "day": "2027-01-02",
@@ -20,7 +27,7 @@
   "ampel": "gelb",
   "ampel_reason": "Rücksetzer am Neujahrsabend (BTC ca. -3 % von 20:45 bis 21:30 UTC) ohne erkennbaren Nachrichten-Auslöser, dünner Feiertagshandel; gibt einen Teil der Erholung seit 30.12. ab. Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Märkte erwarten mögliche Fed-Zinserhöhung im Januar, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.",
   "blocked": [],
-  "last_run": "2027-01-02T11:31:04+00:00",
+  "last_run": "2027-01-02T12:01:08+00:00",
   "start_prices": {
     "BTC": 42071.6,
     "ETH": 1382.75
