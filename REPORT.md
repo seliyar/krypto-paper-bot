@@ -1,6 +1,6 @@
 # Status (Paper-Trading, Spielgeld)
 
-Letzter Lauf: 2027-01-02T16:01:09+00:00 UTC
+Letzter Lauf: 2027-01-02T16:30:56+00:00 UTC
 
 ## Vergleich seit Start
 
@@ -8,9 +8,9 @@ Letzter Lauf: 2027-01-02T16:01:09+00:00 UTC
 |---|---|---|
 | Tages-Bot | 100.00 € | +0.00% |
 | Schneller Bot (4h, Experiment) | 98.96 € | -1.04% |
-| Short-Bot (Tages, Experiment) | 98.50 € | -1.50% |
+| Short-Bot (Tages, Experiment) | 98.53 € | -1.47% |
 | Langfrist-Depot (Claude) | 100.00 € | +0.00% |
-| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +4.38% |
+| Zum Vergleich: BTC/ETH 50/50 kaufen und halten (seit Start Tages-Bot) | – | +4.14% |
 
 Nachrichten-Ampel: **GELB** (halbe Positionsgröße)
 Begründung: Rücksetzer am Neujahrsabend (BTC ca. -3 % von 20:45 bis 21:30 UTC) ohne erkennbaren Nachrichten-Auslöser, dünner Feiertagshandel; gibt einen Teil der Erholung seit 30.12. ab. Grundlage unverändert: ETF-Abflüsse (erstes Jahr mit Netto-Abflüssen), Märkte erwarten mögliche Fed-Zinserhöhung im Januar, CLARITY Act ohne neuen Anlauf. Daher weiter Gelb.
@@ -22,8 +22,8 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,616.90 | kein Trend | - | - |
-| ETH | 1,421.84 | kein Trend | - | - |
+| BTC | 44,520.00 | kein Trend | - | - |
+| ETH | 1,418.49 | kein Trend | - | - |
 
 ## Schneller Bot (4h, Experiment)
 
@@ -32,18 +32,18 @@ Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,616.90 | kein Trend | - | - |
-| ETH | 1,421.84 | kein Trend | - | - |
+| BTC | 44,520.00 | kein Trend | - | - |
+| ETH | 1,418.49 | kein Trend | - | - |
 
 ## Short-Bot (Tages, Experiment)
 
-Kontowert: **98.50 €** (Start 100 €, -1.50%), Bargeld 83.49 €
+Kontowert: **98.53 €** (Start 100 €, -1.47%), Bargeld 83.49 €
 Sperren: keine
 
 | Münze | Kurs € | Signal | Position | Stop € |
 |---|---|---|---|---|
-| BTC | 44,617.60 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
-| ETH | 1,421.84 | kein Trend | - | - |
+| BTC | 44,520.00 | Abwärtstrend (Short) | Short 0.000344 | 49,472.43 |
+| ETH | 1,418.49 | kein Trend | - | - |
 
 ## Langfrist-Depot (von Claude geführt, Spielgeld)
 
